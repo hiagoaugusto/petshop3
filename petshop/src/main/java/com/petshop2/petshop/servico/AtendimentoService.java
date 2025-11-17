@@ -1,8 +1,8 @@
 package com.petshop2.petshop.servico;
 
-import com.petshop.petshop1.model.Atendimento;
-import com.petshop.petshop1.model.Pet;
-import com.petshop.petshop1.model.Servico;
+import com.petshop2.petshop.model.Atendimento;
+import com.petshop2.petshop.model.Pet;
+import com.petshop2.petshop.model.Servico;
 
 import java.util.List;
 
