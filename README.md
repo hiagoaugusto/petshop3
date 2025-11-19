@@ -1,133 +1,103 @@
-README.md – Projeto PetShop
-Descrição do Projeto
+# 🐶 PetShop – Sistema Simples com Testes Automatizados
 
-Este projeto é uma aplicação simples desenvolvida para a disciplina de Gestão da Qualidade, com foco na criação e execução de testes unitários automatizados.
-A aplicação simula o funcionamento básico de um PetShop, incluindo pets, serviços e atendimentos.
+Projeto desenvolvido para a disciplina **Gestão da Qualidade – Ciência da Computação (2025/2)**, com foco na implementação de **testes unitários automatizados** utilizando **JUnit 5** e na organização do repositório seguindo o fluxo de versionamento **Gitflow**.
 
-O objetivo principal do trabalho é aplicar testes unitários utilizando o framework JUnit 5 e usar boas práticas de versionamento com o Gitflow.
 
-Domínio da Aplicação
-Pet
+## Objetivo do Projeto
 
-Representa o animal atendido no PetShop.
-Possui:
+O objetivo do projeto é um sistema de petshop simples sem interface, contendo:
+- Modelos: **Pet**, **Serviço** e **Atendimento**
+- Serviços no **AtendimentoService** e **Service**
+- Contem **8 testes unitários** para validar comportamentos, regras e erros
 
-Nome
+---
 
-Idade
+## Estrutura do Projeto
+<img width="433" height="532" alt="Screenshot 2025-11-18 210005" src="https://github.com/user-attachments/assets/49e79474-ba06-4af6-8e47-e88ba3a7dc08" />
 
-Tipo
+---
 
-Validação: idade não pode ser negativa.
+## Tecnologias Utilizadas
 
-Servico
+- **Java 21**
+- **Spring Boot (somente estrutura)**
+- **JUnit 5** – Framework de testes
+- **Maven** – Gerenciamento de dependências
+- **IntelliJ IDEA** – IDE principal
+- **Git + Gitflow** – Controle de versão
 
-Representa um serviço realizado no pet.
-Possui:
 
-ID
+## Testes Implementados (8 Testes Unitários)
 
-Nome
+Os testes cobrem:
 
-Preço
+**1. IdadeNegativa** -  Impedir criação de pet com idade negativa
+   
+**2. PrecoInvalido** - Impede que o serviço seja criado com preço negativo
+   
+**3. ServicoValido** - Verifica se a criação do serviço está correta
+  
+**4. TesteAtendimentoListaVazia** - Impede que o Atendimento esteja com lista vazia
+   
+**5. TesteAtendimentoValido** - Cria atendimento com pet válidos
+   
+**6. TesteCalculoTotalAtendimentos** - Verifica se o cálculo correto do valor total dos serviços está correto
+    
+**7. TesteCriarPetValido** -  Verifica se na criação do pet os dados são validos
+    
+**8. TestePetFilhoteNaoTosa** - Pet filhote não pode fazer tosa, verifica se a idade do pet corresponde a um filhote impedindo do serviço tosa proceder.  
 
-Validação: preço não pode ser negativo.
+Todos os testes utilizam **JUnit 5** e assertions como `assertEquals`, `assertThrows`, `assertFalse`, `assertTrue` etc. Garantindo que o codigo funcione, evitando bugs e validando exeções com padrões.
 
-Atendimento
+---
 
-Representa um atendimento realizado para um pet.
-Possui:
+##  Gitflow Utilizado
 
-Pet
+O fluxo de versionamento seguiu o padrão:
 
-Lista de serviços
+- `main` -> versão final
+- `release` -> versão do projeto estável
+- `develop` -> desenvolvimento ativo
+  
+- **Cada integração do código criado em uma branch separada:**                                  
+  `feature/model`                                                                               
+  `feature/servico`
+- **Cada teste criado em uma branch separada:**  
+  `feature/teste`  
+  `feature/teste`
+  
+- Após concluir cada feature → Pull Request → merge para develop  
 
-Valor total calculado automaticamente
+Esse formato garante rastreabilidade, organização e boas práticas de versionamento.
 
-Validações:
+##  Como Executar os Testes
 
-Pet não pode ser nulo
+Dentro do Intellij -> Clique no botão "test" --> Run Tests.
 
-Lista de serviços não pode ser vazia
+Todos os testes são executados automaticamente pelo JUnit 5.
 
-AtendimentoService
+## Domínio da Aplicação
 
-Contém regras de negócio do sistema, incluindo:
+O sistema simula parte do funcionamento de Atendimento em um **PetShop**, permitindo:
 
-Criar atendimentos
+- Registrar pets  
+- Registrar serviços como banho, tosa, etc.  
+- Criar atendimentos com lista de serviços.  
+- Calcular o valor total.
+- Verificar se um pet pode fazer determinado serviço (ex.: filhote não pode tosa).
 
-Calcular total de serviços
+**Regras de Negocio**
+- Validação de dados Obrigatórios : Verificação do nome, idade e criação do pet;
+- Cálculo correto e retorno dos valores do serviço corretos
+- Validar se o atendimento e a seleção dos objetos foram corretamente adicionadas
+- Validar se o pet tem idade suficiente para o serviço 
+---
+## 👩🏻‍💻 Autores
 
-Verificar se o pet pode realizar determinado serviço
+Projeto desenvolvido por:
 
-Testes Automatizados (JUnit 5)
+- [Hiago Augusto]  
+- [Maria Eduarda Marques]  
 
-Foram criados 8 testes unitários cobrindo:
 
-Criação válida de Pet
 
-Exceção para idade inválida
-
-Criação válida de Serviço
-
-Exceção para preço negativo
-
-Criação válida de Atendimento
-
-Exceção para lista vazia de serviços
-
-Cálculo correto do valor total
-
-Regra que impede filhotes de realizarem tosa
-
-Todos os testes estão localizados em:
-src/test/java/
-
-Frameworks e Tecnologias Utilizadas
-
-Java 21
-
-JUnit 5
-
-Maven
-
-Spring Boot (estrutura básica do projeto)
-
-Git com Gitflow
-
-Gitflow Utilizado
-
-O projeto utilizou o fluxo Gitflow com as seguintes branches:
-
-main: versão estável
-
-develop: desenvolvimento contínuo
-
-feature/: criação de funcionalidades e testes
-
-release/: preparação da versão final
-
-hotfix/: correções urgentes, caso necessárias
-
-Como Executar os Testes
-Requisitos
-
-Java instalado
-
-Maven instalado
-
-Executar todos os testes
-mvn test
-
-Executar um teste específico
-mvn -Dtest=NomeDoTeste test
-
-Execução da Aplicação (opcional)
-
-A aplicação não possui interface visual.
-Para iniciar o projeto:
-
-mvn spring-boot:run
-
-Autores
-Hiago Augusto e Maria Eduarda Marques
