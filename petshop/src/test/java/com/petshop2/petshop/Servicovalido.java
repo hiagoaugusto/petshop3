@@ -1,15 +1,23 @@
 package com.petshop2.petshop;
 
 import com.petshop2.petshop.model.Servico;
+import com.petshop2.petshop.servico.ServicoPet;
+import com.petshop2.petshop.servico.AtendimentoService;
+import com.petshop2.petshop.model.Pet;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class Servicovalido {
     @Test
     void deveCriarServicoValido() {
-        Servico s = new Servico(1, "Banho", 50.0);
+        AtendimentoService service = new AtendimentoService();
+        Pet pet = new Pet("Rex", 3, "Cachorro");
+
+        var atendimento = service.realizarAtendimento(pet);
+
+        Servico s = atendimento.getServicos().get(0);
         assertEquals(1, s.getId());
         assertEquals("Banho", s.getNome());
-        assertEquals(50.0, s.getPreco());
+        assertEquals(30.0, s.getPreco());
     }
 }
