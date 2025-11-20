@@ -19,6 +19,11 @@ public class Pet {
         return idade;
     }
 
+    public int getIdadeEmMeses(){
+        return idade*12;
+    }
+
+
     public String getTipo() {
         return tipo;
     }

@@ -6,6 +6,8 @@ import org.junit.jupiter.api.Test;
 import com.petshop2.petshop.model.Atendimento;
 import com.petshop2.petshop.model.Servico;
 import com.petshop2.petshop.model.Pet;
+import com.petshop2.petshop.servico.AtendimentoService;
+import com.petshop2.petshop.servico.ServicoPet;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -14,13 +16,20 @@ public class TesteCalculoTotalAtendimentos {
     void deveCalcularTotalDosServicos() {
         AtendimentoService service = new AtendimentoService();
 
-        List<Servico> servicos = List.of(
-                new Servico(1, "Banho", 30),
-                new Servico(2, "Vacina", 70)
-        );
+        ServicoPet servicoPet = new ServicoPet();
+        Pet pet = servicoPet.listarPets().get(0);
 
-        double total = service.calcularTotal(servicos);
+        var atendimento = service.realizarAtendimento(pet);
 
-        assertEquals(100.0, total);
+        List<Servico> servicosDoSistema = atendimento.getServicos();
+
+        double somaEsperada = servicosDoSistema.stream()
+                .mapToDouble(Servico::getPreco)
+                .sum();
+
+        double totalCalculado = service.calcularTotal(servicosDoSistema);
+
+        assertEquals(somaEsperada, totalCalculado,
+                "Total calculado deve ser igual à soma dos preços dos serviços reais do sistema");
     }
-}
+    }

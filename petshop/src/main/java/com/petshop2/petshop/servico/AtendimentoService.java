@@ -8,7 +8,11 @@ import java.util.List;
 
 public class AtendimentoService {
 
-    public Atendimento realizarAtendimento(Pet pet, List<Servico> servicos) {
+    public Atendimento realizarAtendimento(Pet pet) {
+        List<Servico> servicos = List.of(
+                new Servico(1,"Banho", 30.0),
+                new Servico(2,"Tosa", 40.0)
+        );
 
         return new Atendimento(pet, servicos);
     }
@@ -16,7 +20,7 @@ public class AtendimentoService {
     public boolean petPodeRealizarServico(Pet pet, Servico servico) {
         if (pet.getIdade() < 0) return false;
 
-        if (pet.getIdade() < 1 && servico.getNome().equalsIgnoreCase("tosa")) {
+        if (pet.getIdadeEmMeses() <= 12 && servico.getNome().equalsIgnoreCase("tosa")) {
             return false;
         }
         return true;
